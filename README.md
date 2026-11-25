@@ -1,32 +1,24 @@
-<<<<<<< HEAD
-# React + Vite
+# FoodShare — Food Donation System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-=======
-<<<<<<< HEAD
-# React + Vite
+A responsive React app for sharing surplus food with neighbours. The app includes donation listings, search and filters, sign-up and login, pickup requests, a personal dashboard, and profile settings.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
->>>>>>> 0e92c252b664a59c8d9e77f59aeeb5c2f8abc92a
+## Getting started
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm start
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Open the local URL printed by Vite (usually `http://localhost:5173`). `npm run dev` starts the same development server.
 
-## React Compiler
+## Available scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `npm start` or `npm run dev` — start the local development server
+- `npm run build` — create a production build
+- `npm run preview` — preview the production build
+- `npm run lint` — run ESLint
+- `npm run lint:fast` — run Oxlint
 
-<<<<<<< HEAD
-## Expanding the Oxlint configuration
+## Demo mode
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-=======
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# food-donation-
->>>>>>> d26de29b19d4dda5276b31be7e42afa32b82e9ff
->>>>>>> 0e92c252b664a59c8d9e77f59aeeb5c2f8abc92a
+This version has no backend service. Accounts, listings, requests, and settings are stored in the current browser, so demo accounts do not sync to another device and this is not suitable for sensitive information or production authentication.
