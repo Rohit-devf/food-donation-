@@ -152,7 +152,7 @@ function Home() {
       <div
   className="hero-copy"
   style={{
-    backgroundImage: "url('/src/assets/food-logo.svg')",
+    backgroundImage: "url('./assets/food-logo.svg')",
     backgroundSize: "contain",
     backgroundRepeat: "no-repeat",
     backgroundPosition: "center"
