@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react"
 import { BrowserRouter, Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom"
 import "./App.css"
-import heroPhoto from "./assets/hero.png"
+import heroPhoto from "./assets/logo.svg"
 
 const AppContext = createContext(null)
 const DONATIONS_KEY = "foodshare_donations_v3"
