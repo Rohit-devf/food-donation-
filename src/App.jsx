@@ -73,7 +73,7 @@ function Header() {
       <div className="nav-shell">
       <Link className="brand" to="/" onClick={close}>
   <span className="brand-mark">
-    <img src="/assets/food-logo.svg" alt="Food Share Logo" />
+    <img src={heroPhoto} alt="Food Share Logo" />
   </span>
 
   <span>
