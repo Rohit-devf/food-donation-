@@ -149,15 +149,10 @@ function Home() {
   const availableCount = donations.filter(item => item.status === "available").length
   return <>
     <section className="hero-section">
-      <div
-  className="hero-copy"
-  style={{
-    backgroundImage: "url('./assets/food-logo.svg')",
-    backgroundSize: "contain",
-    backgroundRepeat: "no-repeat",
-    backgroundPosition: "center"
-  }}
-> <span className="eyebrow"><span className="eyebrow-dot" /> FOOD SHARED, FUTURE CARED</span><h1>Good food deserves<br />a <em>good home.</em></h1><p className="hero-description">Connect surplus food with neighbours who need it. A simple way to waste less, share more, and build a kinder community.</p><div className="hero-actions"><Link className="button" to="/register">Start sharing <span>↗</span></Link><Link className="text-link" to="/donations">Explore available food <span>→</span></Link></div><div className="community-note"><div className="avatar-stack"><span>A</span><span>R</span><span>M</span><span>+</span></div><p><strong>Small acts add up.</strong><br />Join neighbours making a difference.</p></div></div>
+     <div
+    className="hero-copy"
+    style={{ "--hero-logo": `url(${foodLogo})` }}
+  ><span className="eyebrow"><span className="eyebrow-dot" /> FOOD SHARED, FUTURE CARED</span><h1>Good food deserves<br />a <em>good home.</em></h1><p className="hero-description">Connect surplus food with neighbours who need it. A simple way to waste less, share more, and build a kinder community.</p><div className="hero-actions"><Link className="button" to="/register">Start sharing <span>↗</span></Link><Link className="text-link" to="/donations">Explore available food <span>→</span></Link></div><div className="community-note"><div className="avatar-stack"><span>A</span><span>R</span><span>M</span><span>+</span></div><p><strong>Small acts add up.</strong><br />Join neighbours making a difference.</p></div></div>
       <div className="hero-visual"><img src="/icons.svg" alt="" className="hero-decor"/><div className="hero-photo" role="img" aria-label="A fresh, nourishing meal" ><div className="photo-label"><span className="photo-label-icon">✳</span><span><strong>Good food. Good neighbours.</strong><small>Made possible by sharing.</small></span></div></div><div className="floating-note"><span>✳</span><div><strong>One meal at a time</strong><small>Less waste, more care</small></div></div></div>
     </section>
     <section className="impact-strip"><div className="impact-intro"><span className="eyebrow">A LITTLE GOES A LONG WAY</span><p>There’s enough for everyone<br />when we share what we have.</p></div><div className="impact-item"><strong>{availableCount}</strong><span>Food listings<br />open right now</span></div><div className="impact-item"><strong>{donations.filter(d => d.status === "completed").length}</strong><span>Donations<br />shared</span></div><div className="impact-item"><strong>100%</strong><span>Community<br />powered</span></div></section>
