@@ -71,7 +71,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <Link className="brand" to="/" onClick={close}><span className="brand-mark">f</span><span>food<span className="brand-accent">share</span></span></Link>
+        <Link className="brand" to="/" onClick={close}><span className="brand-mark">{heroPhoto}</span><span>food<span className="brand-accent">share</span></span></Link>
         <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`}>
           <NavLink to="/donations" onClick={close}>Find food</NavLink>
@@ -90,7 +90,7 @@ function Header() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="footer-main"><Link className="brand brand-light" to="/"><span className="brand-mark">f</span><span>food<span className="brand-accent">share</span></span></Link><p>Good food, finding good homes.</p><Link to="/about">Our mission <span>↗</span></Link></div><div className="footer-bottom"><span>© {new Date().getFullYear()} FoodShare</span><span>Demo mode · Your data stays in this browser</span></div></footer>
+  return <footer className="site-footer"><div className="footer-main"><Link className="brand brand-light" to="/"><span className="brand-mark">{heroPhoto}</span><span>food<span className="brand-accent">share</span></span></Link><p>Good food, finding good homes.</p><Link to="/about">Our mission <span>↗</span></Link></div><div className="footer-bottom"><span>© {new Date().getFullYear()} FoodShare</span><span>Demo mode · Your data stays in this browser</span></div></footer>
 }
 
 function Layout() {
