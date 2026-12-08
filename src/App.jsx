@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react"
 import { BrowserRouter, Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom"
 import "./App.css"
-import heroPhoto from "./assets/food-logo.svg"
+import foodLogo from "./assets/food-logo.svg"
 
 const AppContext = createContext(null)
 const DONATIONS_KEY = "foodshare_donations_v3"
@@ -72,15 +72,17 @@ function Header() {
     <header className="site-header">
       <div className="nav-shell">
       <Link className="brand" to="/" onClick={close}>
-  <img
-  src={heroPhoto}
-  className="h-10 w-10 object-contain"
-  alt="Food Share Logo"
-/>
-  <span>
-    food<span className="brand-accent">share</span>
-  </span>
-</Link>
+        <span className="brand-mark">
+          <img
+            src={foodLogo}
+            className="brand-logo"
+            alt="Food Share logo"
+          />
+        </span>
+        <span>
+          food<span className="brand-accent">share</span>
+        </span>
+      </Link>
         <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`}>
           <NavLink to="/donations" onClick={close}>Find food</NavLink>
@@ -99,7 +101,30 @@ function Header() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="footer-main"><Link className="brand brand-light" to="/"><span className="brand-mark">{heroPhoto}</span><span>food<span className="brand-accent">share</span></span></Link><p>Good food, finding good homes.</p><Link to="/about">Our mission <span>↗</span></Link></div><div className="footer-bottom"><span>© {new Date().getFullYear()} FoodShare</span><span>Demo mode · Your data stays in this browser</span></div></footer>
+  return (
+    <footer className="site-footer">
+      <div className="footer-main">
+        <Link className="brand brand-light" to="/">
+          <span className="brand-mark">
+            <img
+              src={foodLogo}
+              className="brand-logo"
+              alt="Food Share logo"
+            />
+          </span>
+          <span>
+            food<span className="brand-accent">share</span>
+          </span>
+        </Link>
+        <p>Good food, finding good homes.</p>
+        <Link to="/about">Our mission <span>↗</span></Link>
+      </div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} FoodShare</span>
+        <span>Demo mode · Your data stays in this browser</span>
+      </div>
+    </footer>
+  )
 }
 
 function Layout() {
@@ -125,7 +150,7 @@ function Home() {
   return <>
     <section className="hero-section">
       <div className="hero-copy"><span className="eyebrow"><span className="eyebrow-dot" /> FOOD SHARED, FUTURE CARED</span><h1>Good food deserves<br />a <em>good home.</em></h1><p className="hero-description">Connect surplus food with neighbours who need it. A simple way to waste less, share more, and build a kinder community.</p><div className="hero-actions"><Link className="button" to="/register">Start sharing <span>↗</span></Link><Link className="text-link" to="/donations">Explore available food <span>→</span></Link></div><div className="community-note"><div className="avatar-stack"><span>A</span><span>R</span><span>M</span><span>+</span></div><p><strong>Small acts add up.</strong><br />Join neighbours making a difference.</p></div></div>
-      <div className="hero-visual"><img src="/icons.svg" alt="" className="hero-decor"/><div className="hero-photo" role="img" aria-label="A fresh, nourishing meal" style={{ backgroundImage: `url(${heroPhoto})` }}><div className="photo-label"><span className="photo-label-icon">✳</span><span><strong>Good food. Good neighbours.</strong><small>Made possible by sharing.</small></span></div></div><div className="floating-note"><span>✳</span><div><strong>One meal at a time</strong><small>Less waste, more care</small></div></div></div>
+      <div className="hero-visual"><img src="/icons.svg" alt="" className="hero-decor"/><div className="hero-photo" role="img" aria-label="A fresh, nourishing meal" ><div className="photo-label"><span className="photo-label-icon">✳</span><span><strong>Good food. Good neighbours.</strong><small>Made possible by sharing.</small></span></div></div><div className="floating-note"><span>✳</span><div><strong>One meal at a time</strong><small>Less waste, more care</small></div></div></div>
     </section>
     <section className="impact-strip"><div className="impact-intro"><span className="eyebrow">A LITTLE GOES A LONG WAY</span><p>There’s enough for everyone<br />when we share what we have.</p></div><div className="impact-item"><strong>{availableCount}</strong><span>Food listings<br />open right now</span></div><div className="impact-item"><strong>{donations.filter(d => d.status === "completed").length}</strong><span>Donations<br />shared</span></div><div className="impact-item"><strong>100%</strong><span>Community<br />powered</span></div></section>
     <section className="home-section"><div className="section-heading"><div><span className="eyebrow">A SIMPLE WAY TO HELP</span><h2>Sharing starts here.</h2></div><Link className="text-link" to="/about">See how it works <span>→</span></Link></div><div className="steps-grid"><article className="step-card"><span className="step-number">01</span><span className="step-icon">♧</span><h3>List what you can share</h3><p>Tell your neighbours what food is available and when they can pick it up.</p></article><article className="step-card"><span className="step-number">02</span><span className="step-icon">⌕</span><h3>Find food close to you</h3><p>Browse fresh listings and request a pickup that fits your day.</p></article><article className="step-card"><span className="step-number">03</span><span className="step-icon">♡</span><h3>Make a little more room</h3><p>Coordinate directly, share a meal, and keep good food in good hands.</p></article></div></section>
